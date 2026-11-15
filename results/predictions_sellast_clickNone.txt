@@ -1,0 +1,5 @@
+selection: last, click_id: None
+class_iou (cIoU): 0.6894921660423279
+global_iou (mean IoU): 0.7211226224899292
+samples_scored: 100
+empty_mask_fallbacks: 0

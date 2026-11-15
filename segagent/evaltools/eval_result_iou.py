@@ -202,7 +202,11 @@ def evaluate_dataset(input_json, click_id=None, visualize=False, selection='last
 
     # Calculate final metrics
     for meter in trackers.values():
-        meter.all_reduce()
+        if dist.is_available() and dist.is_initialized():
+            meter.all_reduce()
+        else:
+            # Match AverageMeter.all_reduce() for a single-process CPU run.
+            meter.avg = meter.sum / (meter.count + 1e-5)
     
     iou_per_class = trackers["intersection"].sum / (trackers["union"].sum + 1e-5)
     class_iou = iou_per_class[1]
@@ -283,8 +287,8 @@ def main():
     # Set CUDA device
     os.environ["CUDA_VISIBLE_DEVICES"] = args.cuda_device
     
-    # Initialize distributed environment
-    initialize_distributed()
+    # This command processes one file in one process; CPU scoring does not
+    # need CUDA, NCCL, or a distributed process group.
     
     if args.eval_all_splits:
         # Evaluate all standard splits

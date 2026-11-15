@@ -1,0 +1,109 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\title{Improving Reliability in Interactive Segmentation Agents:\\A SegAgent Baseline Study}
+\author{Hanzhe Jiang \\
+DATS-SHU-200 Data Mining, Homework 3 \\
+\href{https://github.com/HENBUHAO333/data-mining}{github.com/HENBUHAO333/data-mining}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An interactive segmentation agent translates a natural-language description into a sequence of clicks that guides an image segmentation tool. This proposal investigates how to make such agents recover when an early click selects the wrong object. As a baseline, we study SegAgent-Qwen with SimpleClick and run its released weights on a fixed 100-expression subset of RefCOCO+ validation. Under a seven-step budget, last-valid-mask selection yields 68.95\% cumulative intersection over union (cIoU) and 72.11\% mean per-expression IoU; offline model-score selection yields 71.19\% cIoU and 74.56\% mean IoU. These preliminary scores do not reproduce the paper's full-validation result: the sample coverage differs and exact output-selection equivalence remains to be verified. We propose a training-time preference model for choosing among candidate actions, coupled with an explicit compute budget and evaluation of wrong-object recovery.
+\end{abstract}
+
+\section{Introduction}
+\textbf{Research problem.} A vision-language agent may identify an object in language but still fail to identify its pixels, especially when multiple similar instances appear in the same image. In interactive segmentation, an agent selects positive or negative points, observes the resulting mask, and chooses further actions. An early mistake can place the mask on the wrong object, after which subsequent actions may refine that mistake rather than correct it. The proposed research question is: \emph{Can an action-preference model improve recovery from wrong-object clicks without spending substantially more tool calls?}
+
+\textbf{Why it matters.} Accurate segmentation supports annotation and downstream visual applications, while interaction makes the agent's decisions inspectable and provides opportunities for correction. A system that commits confidently to an incorrect instance may appear visually plausible while failing the user's actual request. Measuring both mask quality and recovery behavior therefore matters as much as obtaining a high aggregate score.
+
+\textbf{Related approaches and baseline.} LISA couples a language model with a segmentation decoder to ground language in masks \cite{lai2024lisa}; SimpleClick uses a vision transformer for click-driven segmentation \cite{liu2023simpleclick}. SegAgent instead turns the multimodal model into an iterative controller that uses an interactive segmentation tool \cite{zhu2025segagent}. Its formulation combines vision-language reasoning, tool use, and multi-step feedback, making it a suitable agentic baseline. The original work also studies policy improvement (StaR+) and process-reward-guided search. Our proposed preference model is an additional hypothesis to test, not a claim of novelty over all existing reward or search methods.
+
+\section{Baseline Explanation}
+\subsection{Problem formulation}
+Let $I$ be an image, $q$ a referring expression, and $G$ its ground-truth binary mask. At step $t$, the agent observes $I$, $q$, and the current mask $M_t$. It outputs an action $a_t=(u_t,v_t,b_t)$, where $(u_t,v_t)$ is a normalized image coordinate and $b_t\in\{+1,-1\}$ indicates a positive or negative click. With click history $h_t$, SimpleClick produces the next mask:
+\begin{equation}
+ a_t \sim \pi_\theta(\cdot\mid I,q,M_t), \qquad
+ M_{t+1}=F_{\mathrm{SC}}(I,M_t,h_t,a_t).
+\end{equation}
+The goal is a high-quality final mask within a bounded number of steps. Ground truth is available for offline supervision and evaluation, but is not an input to the deployed action policy.
+
+\subsection{Architecture, training, and inference}
+SegAgent overlays the current mask on the image and feeds it together with the instruction and target expression to a multimodal language model. The model generates a textual click; an adapter parses the point and invokes the interactive segmentation model. The tool receives the click history and returns an updated mask, closing the observe--act loop. Our baseline uses the released Qwen-based SegAgent checkpoint and the SimpleClick ViT-L checkpoint \cite{zhu2025segagent,liu2023simpleclick}.
+
+In the original method, synthetic human-like trajectories are generated from annotated masks and used for instruction tuning. Abstractly, an autoregressive imitation objective is
+\begin{equation}
+ \mathcal{L}_{\mathrm{imit}}(\theta)=-\sum_{(x,y)\in\mathcal{D}_{\mathrm{traj}}}\sum_j\log p_\theta(y_j\mid x,y_{<j}),
+\end{equation}
+where $x$ encodes the visual state and prompt and $y$ encodes the desired response. This is a standard instruction-tuning abstraction, not a claim about additional loss terms in the released checkpoint. The paper describes filtering and correcting generated trajectories using changes in mask IoU (StaR+) and using predicted mask quality to guide candidate selection. Its algorithm returns the best-scoring intermediate mask; for referring-expression experiments it reports $T=7$ and $K=1$ \cite{zhu2025segagent}. We did not retrain SegAgent or independently verify which improvements are included in the released checkpoint.
+
+\section{Baseline Reproduction}
+\subsection{Data and experimental setup}
+We use the released RefCOCO+ validation annotations and their referenced COCO images. The annotation file expands to 10,758 expressions associated with 3,805 annotated records and 1,500 distinct images. For the preliminary experiment, a seed of 20261114 fixed a list of 100 expressions from 100 distinct images. Because the selection enforces one expression per image, this is not a uniform random sample of all expressions. The list is saved for reproducibility.
+
+We run one expression at a time on one NVIDIA A100 PCIe 80 GB GPU, with a maximum of seven clicks and one action candidate per step. The environment uses Python 3.12.3, PyTorch 2.8.0 with CUDA 12.8, torchvision 0.23.0, and Transformers 4.37.2. The released repository was adapted for local asset paths and the runtime environment; the tokenizer loading and SimpleClick checkpoint loading were patched for compatibility. We use no ground-truth bounding box for inference. We evaluate the \emph{last valid mask} and, separately, a mask selected by the model's predicted IoU. Offline evaluation uses the ground-truth mask only for scoring, never for selecting the reported mask.
+
+For expression $i$, let $I_i=|M_i\cap G_i|$ and $U_i=|M_i\cup G_i|$. We report cumulative IoU and mean per-expression IoU as
+\begin{equation}
+ \mathrm{cIoU}=\frac{\sum_i I_i}{\sum_i U_i},\qquad
+ \mathrm{mean\ IoU}=\frac{1}{N}\sum_{i=1}^{N}\frac{I_i}{U_i}.
+\end{equation}
+The first weights expressions by union size; the second weights expressions equally. The offline scorer was checked against the online aggregate. Each completed sample is stored in a journal, enabling a run with the same configuration to resume after interruption. A forced-interruption integration test and a two-sample real-GPU interruption test were performed.
+
+\subsection{Results and limitations}
+\begin{table}[h]
+ \centering
+ \caption{Preliminary scores and the published reference. The two local rows share the same trajectories; the published full-split reference is not directly comparable.}
+ \label{tab:results}
+ \small
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{llrrr}
+ \toprule
+ System & Evaluation coverage & $N$ & cIoU & Mean IoU \\
+ \midrule
+ SegAgent-Qwen+SimpleClick, paper \cite{zhu2025segagent} & RefCOCO+ val & full & 72.49\% & -- \\
+ Released weights, last mask & fixed 100-image subset & 100 & 68.95\% & 72.11\% \\
+ Released weights, model score & same subset & 100 & 71.19\% & 74.56\% \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+All 100 requested expressions were scored, and each produced a nonempty recorded trajectory. Eleven had zero IoU; zero IoU does not imply an empty prediction. The per-expression median was 86.26\%. The evaluation loop took about 34 minutes 20 seconds, or 20.6 seconds per expression, excluding initial model loading. One-second GPU-utilization samples between the first and last completed checkpoints averaged 21.08\%; the largest sampled GPU memory usage was 21,475 MiB. These figures are measurements for this run, not universal hardware requirements.
+
+The model-score rule parses the \emph{Current IOU} text, selects its maximum, and maps the selected step to the preceding mask (with a first-mask fallback at step zero). All 700 of 700 step scores were parsed, and all 100 samples were scored. The higher local score is an offline comparison on the same trajectories, not a new model run. The indexing assumes that a score describes the mask before the corresponding action; the paper also considers an initial mask and the final state, so exact equivalence to its output-selection procedure remains unverified. The paper reports 72.49\% cIoU on full RefCOCO+ validation \cite{zhu2025segagent}; neither of our image-balanced subset scores is directly comparable to that reference, and their difference cannot establish full reproduction. The environment archive has been saved, but restoration on a fresh machine remains unverified.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\textwidth]{zero_case.png}
+ \caption{An inspected failure for ``gray shirt bald opening door.'' Left: image. Center: ground truth (green). Right: final prediction (red), ground truth (green), and recorded clicks. The predicted object is the woman on the left instead of the man on the right.}
+ \label{fig:failure}
+\end{figure}
+\textbf{Qualitative diagnosis.} In Figure~\ref{fig:failure}, all recorded clicks lie near the wrong person and the predicted mask has zero overlap with the target. This is evidence of an instance-selection failure in this example; it does not establish the cause of all eleven zero-IoU cases. A full-split run, a verification of checkpoint provenance and paper output-selection rules, and a larger error analysis remain necessary before claiming reproduction of the paper's main result.
+
+\section{Future Plan}
+\textbf{Hypothesis and method.} Train a lightweight preference scorer to compare two candidate next actions conditioned on the image, expression, current mask, and candidate resulting masks. On \emph{training} images, generate candidate actions from the frozen baseline and label a pair using the change in ground-truth IoU after each action. For candidates $a^+$ and $a^-$ with a sufficiently large reward gap, fit a pairwise logistic objective
+\begin{equation}
+ \mathcal{L}_{\mathrm{pref}}=-\log\sigma\!\left(r_\phi(s,a^+)-r_\phi(s,a^-)\right).
+\end{equation}
+At inference, use the learned score without ground truth to select among a small number of candidates, optionally allocating extra candidates only when predicted confidence is low. This differs in emphasis from the paper's pointwise predicted-reward heuristic; whether it improves on that heuristic is an empirical question. Candidate generation and selection will be counted in the computation budget.
+
+\textbf{Evaluation plan.} Freeze a held-out evaluation list before model selection; use training data for preference labels and a separate development split for thresholds. Compare (1) the released one-candidate baseline, (2) the paper-style predicted-quality selection after implementing and verifying it, and (3) preference-guided selection with the same maximum click and compute budgets. Report full-split cIoU and mean IoU when resources allow, along with tool calls, wall-clock time, and GPU cost. For wrong-object recovery, predefine an evaluation protocol using labeled target-instance overlap after the initial action and measure the fraction of initially wrong cases that recover above a specified IoU threshold. Report the number of such cases and uncertainty, and analyze masks without using validation ground truth for action selection. Ablate pairwise scoring, adaptive candidate count, and compute budget. A matched-compute comparison is essential because larger candidate sets alone can improve results.
+
+\section*{Reproducibility and disclosure}
+\textbf{Code.} GitHub repository: \url{https://github.com/HENBUHAO333/data-mining}. The repository contains source patches, environment and command instructions, the sample list, saved prediction trajectories, metrics, and links to externally hosted model weights and data.
+
+\textbf{Generative AI use.} OpenAI ChatGPT/Codex was used. Selected queries, translated from Chinese, were: ``Find the SegAgent and SimpleClick weights, RefCOCO+ annotations, and corresponding images''; and ``Inspect the 0\% sample and add per-sample saving and resumption to the evaluation program.'' Claude Code was also used for improvement suggestions.
+
+\begin{thebibliography}{9}
+\bibitem{zhu2025segagent} Muzhi Zhu et al. SegAgent: Exploring pixel understanding capabilities in MLLMs by imitating human annotator trajectories. \emph{CVPR}, pp. 3686--3696, 2025. \url{https://openaccess.thecvf.com/content/CVPR2025/html/Zhu_SegAgent_Exploring_Pixel_Understanding_Capabilities_in_MLLMs_by_Imitating_Human_CVPR_2025_paper.html}.
+\bibitem{liu2023simpleclick} Qin Liu et al. SimpleClick: Interactive image segmentation with simple vision transformers. \emph{ICCV}, 2023. \url{https://arxiv.org/abs/2210.11006}.
+\bibitem{lai2024lisa} Xin Lai et al. LISA: Reasoning segmentation via large language model. \emph{CVPR}, 2024. \url{https://arxiv.org/abs/2308.00692}.
+\end{thebibliography}
+\end{document}

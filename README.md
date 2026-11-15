@@ -4,9 +4,9 @@ This repository contains the evaluation code and results for a preliminary repro
 
 ## Results and scope
 
-On a fixed subset of 100 expressions from 100 distinct images, the released checkpoints achieved **68.95% cIoU** and **72.11% mean per-expression IoU**, using the last valid mask and a maximum of 7 clicks. All 100 were scored. This is an inference experiment, not model training and not a reproduction of the complete validation-set result. The published paper reports 72.49% cIoU on the full RefCOCO+ validation set; its predicted-quality mask selection also needs careful alignment before the scores can be compared.
+On a fixed subset of 100 expressions from 100 distinct images, the released checkpoints achieved **68.95% cIoU** and **72.11% mean per-expression IoU** using the last valid mask, and **71.19% cIoU** and **74.56% mean IoU** using offline model-predicted-IoU mask selection. Both use the same saved trajectories and a maximum of 7 clicks. All 100 were scored. This is an inference experiment, not model training and not a reproduction of the complete validation-set result. The published paper reports 72.49% cIoU on the full RefCOCO+ validation set; the precise mapping between predicted scores and masks still needs verification before the scores can be compared. The local model-score rule selects the preceding mask for the highest parsed score (or the first mask when the maximum is at step zero). All 700 scores were parsed; this is not a verified exact reimplementation of the paper's selection procedure.
 
-`results/summary.json`, `results/offline_metrics.txt`, `results/sample_scores.csv`, and `results/sample_ids.json` preserve the recorded results and subset identity. In the CSV each expression row is followed by an image summary row (`mask_idx=-1`); the 200 rows do not represent 200 samples.
+`results/predictions.json` contains the saved model outputs, seven-step mask trajectories, and ground-truth masks for these 100 expressions. `results/summary.json`, `results/offline_metrics.txt`, `results/sample_scores.csv`, and `results/sample_ids.json` preserve the original run summary and subset identity. The `predictions_sel*_clickNone.*` files contain the offline score outputs for both selection rules. The report is in `report/`. In the CSV each expression row is followed by an image summary row (`mask_idx=-1`); the 200 rows do not represent 200 samples.
 
 ## Prerequisites
 
@@ -44,10 +44,12 @@ bash segagent/evaltools/run_eval.sh /path/to/model-runtime
 
 The run is serial. Each completed sample is atomically journaled. After an interruption, make sure no other process is writing to the directory and use the exact same inputs, paths, limits, code, environment, and output directory with `RESUME=1`. The manifest checks key code and inputs; it cannot prove every package or file is unchanged. Model shard fingerprints use file size and modification time rather than rehashing on every restart. Use a new output directory for any new configuration. Final outputs are rebuilt from the journal after completion.
 
-Offline scoring (in an environment with the required packages):
+Offline scoring works in a single CPU process as well as on a GPU host. It requires PyTorch, NumPy, pycocotools, and tqdm. The scorer refuses to overwrite an existing results CSV, so copy the predictions to a new path to recompute:
 
 ```bash
-python segagent/evaltools/eval_result_iou.py --input_json /path/to/output-predictions.json --selection last
+cp results/predictions.json /tmp/segagent-predictions.json
+python segagent/evaltools/eval_result_iou.py --input_json /tmp/segagent-predictions.json --selection last
+python segagent/evaltools/eval_result_iou.py --input_json /tmp/segagent-predictions.json --selection model_iou
 ```
 
 Use `python segagent/evaltools/eval_result_iou.py --help` to inspect available flags. The repository contains no training run or preference-learning implementation; those are future work.
@@ -58,4 +60,4 @@ Use `python segagent/evaltools/eval_result_iou.py --help` to inspect available f
 python3 -m unittest discover -s tests -v
 ```
 
-The tests exercise journal interruption and resume, integrity checks, and the single-writer lock. The GPU integration test and the full experiment require the external models and data.
+The tests exercise journal interruption and resume, integrity checks, and the single-writer lock. The offline-scoring test additionally requires PyTorch, NumPy, pycocotools, and tqdm; it runs on CPU using the committed predictions. The GPU integration test and a new full experiment require the external models and data.

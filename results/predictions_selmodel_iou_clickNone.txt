@@ -1,0 +1,6 @@
+selection: model_iou, click_id: None
+class_iou (cIoU): 0.7118785381317139
+global_iou (mean IoU): 0.7456017732620239
+samples_scored: 100
+empty_mask_fallbacks: 0
+parse_stats: {'steps_total': 700, 'steps_parsed': 700, 'samples_total': 100, 'samples_fully_parsed': 100}
