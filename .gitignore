@@ -1,0 +1,45 @@
+# Secrets and local authentication
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+*credentials*
+*secret*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Generated environments and private machine state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.cache/
+
+# Large external models, datasets, and experiment outputs
+assets/
+data/
+models/
+weights/
+checkpoints/
+runs/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.part
+*.tar.gz
+*.zip
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.synctex.gz

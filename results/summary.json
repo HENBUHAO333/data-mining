@@ -1,0 +1,19 @@
+{
+  "dataset": "RefCOCO+ val",
+  "subset": "fixed 100 expressions, seed 20261114",
+  "selection": "last recorded mask, maximum 7 clicks",
+  "expected_samples": 100,
+  "scored_samples": 100,
+  "journal_records": 100,
+  "empty_trajectories": 0,
+  "zero_iou_samples": 11,
+  "online_ciou": 0.68949217,
+  "online_mean_iou": 0.7211226,
+  "sample_loop_seconds": 2060,
+  "model_shard_loading_seconds": 112.3,
+  "gpu_utilization_mean_percent": 21.08,
+  "gpu_memory_peak_MiB": 21475,
+  "gpu_utilization_window": "1 Hz samples between first and last completed checkpoint",
+  "checkpoint_test": "forced interruption after first real sample; resumed one and completed second; masks matched prior run",
+  "notes": "100 selected examples are not the complete validation set; do not compare directly to paper full split."
+}

@@ -1,0 +1,18 @@
+--- a/tokenization_qwen.py
++++ b/tokenization_qwen.py
+@@ -117,7 +117,6 @@
+         quad_end_tag='</quad>',
+         **kwargs,
+     ):
+-        super().__init__(**kwargs)
+         self.image_start_tag = image_start_tag
+         self.image_end_tag = image_end_tag
+         self.image_pad_tag = image_pad_tag
+@@ -134,6 +133,7 @@
+             image_start_tag, image_end_tag,
+             image_pad_tag
+         )
++        super().__init__(**kwargs)
+ 
+         self.errors = errors  # how to handle errors in decoding
+ 

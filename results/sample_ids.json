@@ -1,0 +1,906 @@
+{
+  "annotation_sha256": "624a50cc02152382fd02326b5dfbe3f3f35f65bd5ef08a0ec3f0187157672266",
+  "seed": 20261114,
+  "samples": [
+    {
+      "sample_id": "0:1",
+      "record_index": 0,
+      "caption_index": 1,
+      "caption": "white bowl on corner",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000580957.jpg",
+      "height": 428,
+      "width": 640
+    },
+    {
+      "sample_id": "1763:2",
+      "record_index": 1763,
+      "caption_index": 2,
+      "caption": "blue shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000318203.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "1250:2",
+      "record_index": 1250,
+      "caption_index": 2,
+      "caption": "person with yellow umbrella",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000393442.jpg",
+      "height": 490,
+      "width": 640
+    },
+    {
+      "sample_id": "2069:0",
+      "record_index": 2069,
+      "caption_index": 0,
+      "caption": "gray shirt bald opening door",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000276283.jpg",
+      "height": 482,
+      "width": 640
+    },
+    {
+      "sample_id": "3576:2",
+      "record_index": 3576,
+      "caption_index": 2,
+      "caption": "food in black dish near cutting board",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000037539.jpg",
+      "height": 478,
+      "width": 640
+    },
+    {
+      "sample_id": "775:1",
+      "record_index": 775,
+      "caption_index": 1,
+      "caption": "boy in black",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000462957.jpg",
+      "height": 426,
+      "width": 640
+    },
+    {
+      "sample_id": "1497:2",
+      "record_index": 1497,
+      "caption_index": 2,
+      "caption": "person with striped coat",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000354690.jpg",
+      "height": 640,
+      "width": 480
+    },
+    {
+      "sample_id": "2420:1",
+      "record_index": 2420,
+      "caption_index": 1,
+      "caption": "taller giraffe",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000223909.jpg",
+      "height": 428,
+      "width": 640
+    },
+    {
+      "sample_id": "751:1",
+      "record_index": 751,
+      "caption_index": 1,
+      "caption": "woman in purple",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000467145.jpg",
+      "height": 478,
+      "width": 640
+    },
+    {
+      "sample_id": "2576:1",
+      "record_index": 2576,
+      "caption_index": 1,
+      "caption": "orange shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000198651.jpg",
+      "height": 375,
+      "width": 500
+    },
+    {
+      "sample_id": "3222:1",
+      "record_index": 3222,
+      "caption_index": 1,
+      "caption": "man with head cut off from photo arms up",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000088663.jpg",
+      "height": 466,
+      "width": 640
+    },
+    {
+      "sample_id": "3404:0",
+      "record_index": 3404,
+      "caption_index": 0,
+      "caption": "person closest to the one in red",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000066637.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "899:0",
+      "record_index": 899,
+      "caption_index": 0,
+      "caption": "bird with back towards camera",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000446565.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2121:1",
+      "record_index": 2121,
+      "caption_index": 1,
+      "caption": "chair nearest man seated",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000267871.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "3079:1",
+      "record_index": 3079,
+      "caption_index": 1,
+      "caption": "player white shoes",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000111842.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "558:1",
+      "record_index": 558,
+      "caption_index": 1,
+      "caption": "carrot closest to white paw by cats face",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000495902.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "3640:2",
+      "record_index": 3640,
+      "caption_index": 2,
+      "caption": "bird facing you",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000025515.jpg",
+      "height": 479,
+      "width": 640
+    },
+    {
+      "sample_id": "2718:2",
+      "record_index": 2718,
+      "caption_index": 2,
+      "caption": "green baby",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000170689.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "3562:2",
+      "record_index": 3562,
+      "caption_index": 2,
+      "caption": "bread that doesnt show everything",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000040130.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2637:2",
+      "record_index": 2637,
+      "caption_index": 2,
+      "caption": "man sitting next to man in yellow helmet feet cut off by bucket",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000185229.jpg",
+      "height": 640,
+      "width": 460
+    },
+    {
+      "sample_id": "1719:2",
+      "record_index": 1719,
+      "caption_index": 2,
+      "caption": "furthest bird",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000322726.jpg",
+      "height": 446,
+      "width": 640
+    },
+    {
+      "sample_id": "2623:1",
+      "record_index": 2623,
+      "caption_index": 1,
+      "caption": "black bike in forefront",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000190513.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "1736:2",
+      "record_index": 1736,
+      "caption_index": 2,
+      "caption": "fridge",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000320667.jpg",
+      "height": 333,
+      "width": 500
+    },
+    {
+      "sample_id": "2318:2",
+      "record_index": 2318,
+      "caption_index": 2,
+      "caption": "batter",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000241208.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2517:2",
+      "record_index": 2517,
+      "caption_index": 2,
+      "caption": "green chair next to women",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000208612.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "1100:0",
+      "record_index": 1100,
+      "caption_index": 0,
+      "caption": "person in red shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000420892.jpg",
+      "height": 640,
+      "width": 424
+    },
+    {
+      "sample_id": "577:1",
+      "record_index": 577,
+      "caption_index": 1,
+      "caption": "person in chaps that looks like bellbottoms",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000493471.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "1306:0",
+      "record_index": 1306,
+      "caption_index": 0,
+      "caption": "bear standing kicking another in the cock",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000387615.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2776:1",
+      "record_index": 2776,
+      "caption_index": 1,
+      "caption": "man without strings on hat",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000157424.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "2864:1",
+      "record_index": 2864,
+      "caption_index": 1,
+      "caption": "orange juice furthest away from the person sitting",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000143258.jpg",
+      "height": 612,
+      "width": 612
+    },
+    {
+      "sample_id": "1659:2",
+      "record_index": 1659,
+      "caption_index": 2,
+      "caption": "person sitting",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000327462.jpg",
+      "height": 512,
+      "width": 640
+    },
+    {
+      "sample_id": "1165:2",
+      "record_index": 1165,
+      "caption_index": 2,
+      "caption": "woman in gray",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000408954.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2580:1",
+      "record_index": 2580,
+      "caption_index": 1,
+      "caption": "black man",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000197662.jpg",
+      "height": 425,
+      "width": 640
+    },
+    {
+      "sample_id": "761:2",
+      "record_index": 761,
+      "caption_index": 2,
+      "caption": "lady facing us",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000464166.jpg",
+      "height": 438,
+      "width": 640
+    },
+    {
+      "sample_id": "1448:0",
+      "record_index": 1448,
+      "caption_index": 0,
+      "caption": "blue shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000364719.jpg",
+      "height": 640,
+      "width": 480
+    },
+    {
+      "sample_id": "2183:0",
+      "record_index": 2183,
+      "caption_index": 0,
+      "caption": "orange button",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000259104.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2881:2",
+      "record_index": 2881,
+      "caption_index": 2,
+      "caption": "highest airplane",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000140733.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "399:0",
+      "record_index": 399,
+      "caption_index": 0,
+      "caption": "black shirt showing back",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000520199.jpg",
+      "height": 457,
+      "width": 640
+    },
+    {
+      "sample_id": "2782:2",
+      "record_index": 2782,
+      "caption_index": 2,
+      "caption": "guy in black",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000157194.jpg",
+      "height": 335,
+      "width": 500
+    },
+    {
+      "sample_id": "3147:1",
+      "record_index": 3147,
+      "caption_index": 1,
+      "caption": "blue shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000100034.jpg",
+      "height": 628,
+      "width": 640
+    },
+    {
+      "sample_id": "3100:1",
+      "record_index": 3100,
+      "caption_index": 1,
+      "caption": "black pants",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000107009.jpg",
+      "height": 640,
+      "width": 480
+    },
+    {
+      "sample_id": "2052:0",
+      "record_index": 2052,
+      "caption_index": 0,
+      "caption": "bed with bag",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000277507.jpg",
+      "height": 640,
+      "width": 480
+    },
+    {
+      "sample_id": "3426:0",
+      "record_index": 3426,
+      "caption_index": 0,
+      "caption": "wine glass 2",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000062038.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "3091:2",
+      "record_index": 3091,
+      "caption_index": 2,
+      "caption": "customer in back",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000109088.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "540:0",
+      "record_index": 540,
+      "caption_index": 0,
+      "caption": "littler piece focused on",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000498770.jpg",
+      "height": 426,
+      "width": 640
+    },
+    {
+      "sample_id": "3122:1",
+      "record_index": 3122,
+      "caption_index": 1,
+      "caption": "yellow shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000104248.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "745:0",
+      "record_index": 745,
+      "caption_index": 0,
+      "caption": "striped hoodie",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000468818.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "727:1",
+      "record_index": 727,
+      "caption_index": 1,
+      "caption": "groom",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000470893.jpg",
+      "height": 640,
+      "width": 640
+    },
+    {
+      "sample_id": "463:0",
+      "record_index": 463,
+      "caption_index": 0,
+      "caption": "couch under woman",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000508504.jpg",
+      "height": 612,
+      "width": 612
+    },
+    {
+      "sample_id": "3556:2",
+      "record_index": 3556,
+      "caption_index": 2,
+      "caption": "light color pants",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000041005.jpg",
+      "height": 468,
+      "width": 640
+    },
+    {
+      "sample_id": "1365:0",
+      "record_index": 1365,
+      "caption_index": 0,
+      "caption": "man next guy in fatigues",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000379034.jpg",
+      "height": 426,
+      "width": 640
+    },
+    {
+      "sample_id": "1388:1",
+      "record_index": 1388,
+      "caption_index": 1,
+      "caption": "whte jacket",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000375133.jpg",
+      "height": 333,
+      "width": 500
+    },
+    {
+      "sample_id": "2168:0",
+      "record_index": 2168,
+      "caption_index": 0,
+      "caption": "third guy in",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000261381.jpg",
+      "height": 378,
+      "width": 640
+    },
+    {
+      "sample_id": "2831:0",
+      "record_index": 2831,
+      "caption_index": 0,
+      "caption": "wheel of bike in five corner",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000150197.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "1400:1",
+      "record_index": 1400,
+      "caption_index": 1,
+      "caption": "closest zebra",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000372247.jpg",
+      "height": 424,
+      "width": 640
+    },
+    {
+      "sample_id": "293:1",
+      "record_index": 293,
+      "caption_index": 1,
+      "caption": "man with green jacket",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000536054.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "1702:2",
+      "record_index": 1702,
+      "caption_index": 2,
+      "caption": "man with the glass",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000324910.jpg",
+      "height": 425,
+      "width": 640
+    },
+    {
+      "sample_id": "3658:2",
+      "record_index": 3658,
+      "caption_index": 2,
+      "caption": "boy in green shirt dark pants",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000023603.jpg",
+      "height": 359,
+      "width": 640
+    },
+    {
+      "sample_id": "3800:2",
+      "record_index": 3800,
+      "caption_index": 2,
+      "caption": "monitor partial",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000000909.jpg",
+      "height": 500,
+      "width": 327
+    },
+    {
+      "sample_id": "2698:1",
+      "record_index": 2698,
+      "caption_index": 1,
+      "caption": "woman pink shorts",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000175745.jpg",
+      "height": 528,
+      "width": 640
+    },
+    {
+      "sample_id": "99:2",
+      "record_index": 99,
+      "caption_index": 2,
+      "caption": "farthest hot dog",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000565220.jpg",
+      "height": 430,
+      "width": 500
+    },
+    {
+      "sample_id": "2907:0",
+      "record_index": 2907,
+      "caption_index": 0,
+      "caption": "man",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000137516.jpg",
+      "height": 352,
+      "width": 640
+    },
+    {
+      "sample_id": "1566:0",
+      "record_index": 1566,
+      "caption_index": 0,
+      "caption": "white metal chair",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000340971.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "3204:1",
+      "record_index": 3204,
+      "caption_index": 1,
+      "caption": "pink frosting donut",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000092165.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2985:0",
+      "record_index": 2985,
+      "caption_index": 0,
+      "caption": "taller giraffe",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000124030.jpg",
+      "height": 640,
+      "width": 480
+    },
+    {
+      "sample_id": "839:0",
+      "record_index": 839,
+      "caption_index": 0,
+      "caption": "woman in white shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000453686.jpg",
+      "height": 375,
+      "width": 500
+    },
+    {
+      "sample_id": "3209:2",
+      "record_index": 3209,
+      "caption_index": 2,
+      "caption": "arm",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000090444.jpg",
+      "height": 640,
+      "width": 480
+    },
+    {
+      "sample_id": "2772:1",
+      "record_index": 2772,
+      "caption_index": 1,
+      "caption": "baby",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000158051.jpg",
+      "height": 393,
+      "width": 640
+    },
+    {
+      "sample_id": "3264:2",
+      "record_index": 3264,
+      "caption_index": 2,
+      "caption": "woman with brown hair wearing white and black",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000083353.jpg",
+      "height": 640,
+      "width": 429
+    },
+    {
+      "sample_id": "557:1",
+      "record_index": 557,
+      "caption_index": 1,
+      "caption": "little elephant",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000496752.jpg",
+      "height": 426,
+      "width": 640
+    },
+    {
+      "sample_id": "2023:0",
+      "record_index": 2023,
+      "caption_index": 0,
+      "caption": "women watching the whit computer",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000281790.jpg",
+      "height": 333,
+      "width": 500
+    },
+    {
+      "sample_id": "3455:0",
+      "record_index": 3455,
+      "caption_index": 0,
+      "caption": "woman in teal shirt carrying something",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000056677.jpg",
+      "height": 394,
+      "width": 640
+    },
+    {
+      "sample_id": "3248:0",
+      "record_index": 3248,
+      "caption_index": 0,
+      "caption": "blue boat",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000085960.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "2290:2",
+      "record_index": 2290,
+      "caption_index": 2,
+      "caption": "shadow back under super pointy black umbrella",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000244171.jpg",
+      "height": 426,
+      "width": 640
+    },
+    {
+      "sample_id": "3085:1",
+      "record_index": 3085,
+      "caption_index": 1,
+      "caption": "tallest man",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000110761.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "1826:2",
+      "record_index": 1826,
+      "caption_index": 2,
+      "caption": "the book with the word edge that says book",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000310897.jpg",
+      "height": 366,
+      "width": 500
+    },
+    {
+      "sample_id": "976:1",
+      "record_index": 976,
+      "caption_index": 1,
+      "caption": "yellow",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000437547.jpg",
+      "height": 204,
+      "width": 640
+    },
+    {
+      "sample_id": "3121:2",
+      "record_index": 3121,
+      "caption_index": 2,
+      "caption": "red",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000104277.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "2913:1",
+      "record_index": 2913,
+      "caption_index": 1,
+      "caption": "screen most seen",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000136230.jpg",
+      "height": 478,
+      "width": 640
+    },
+    {
+      "sample_id": "9:2",
+      "record_index": 9,
+      "caption_index": 2,
+      "caption": "lady with red sleeves",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000580008.jpg",
+      "height": 500,
+      "width": 372
+    },
+    {
+      "sample_id": "244:2",
+      "record_index": 244,
+      "caption_index": 2,
+      "caption": "small piece",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000543790.jpg",
+      "height": 640,
+      "width": 472
+    },
+    {
+      "sample_id": "2680:2",
+      "record_index": 2680,
+      "caption_index": 2,
+      "caption": "littlest girl with pink fish on her shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000177658.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "110:0",
+      "record_index": 110,
+      "caption_index": 0,
+      "caption": "woman in bikini",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000563617.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "658:0",
+      "record_index": 658,
+      "caption_index": 0,
+      "caption": "train further away",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000481292.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "822:2",
+      "record_index": 822,
+      "caption_index": 2,
+      "caption": "blue shirt guy",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000455358.jpg",
+      "height": 375,
+      "width": 500
+    },
+    {
+      "sample_id": "1002:0",
+      "record_index": 1002,
+      "caption_index": 0,
+      "caption": "man",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000433336.jpg",
+      "height": 640,
+      "width": 386
+    },
+    {
+      "sample_id": "2240:1",
+      "record_index": 2240,
+      "caption_index": 1,
+      "caption": "empty chair next to yellow jacket",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000252136.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "1698:0",
+      "record_index": 1698,
+      "caption_index": 0,
+      "caption": "red shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000324923.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "614:2",
+      "record_index": 614,
+      "caption_index": 2,
+      "caption": "solider",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000488127.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "3415:1",
+      "record_index": 3415,
+      "caption_index": 1,
+      "caption": "bare arm behind mans head",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000064619.jpg",
+      "height": 481,
+      "width": 640
+    },
+    {
+      "sample_id": "2414:2",
+      "record_index": 2414,
+      "caption_index": 2,
+      "caption": "chair with colorful purse in it",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000224168.jpg",
+      "height": 425,
+      "width": 640
+    },
+    {
+      "sample_id": "856:2",
+      "record_index": 856,
+      "caption_index": 2,
+      "caption": "purple umbrella",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000452619.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "3757:1",
+      "record_index": 3757,
+      "caption_index": 1,
+      "caption": "with arms out",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000006747.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "763:2",
+      "record_index": 763,
+      "caption_index": 2,
+      "caption": "black and white striped shirt",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000463507.jpg",
+      "height": 445,
+      "width": 640
+    },
+    {
+      "sample_id": "3548:0",
+      "record_index": 3548,
+      "caption_index": 0,
+      "caption": "highest red fruit",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000043892.jpg",
+      "height": 426,
+      "width": 640
+    },
+    {
+      "sample_id": "2775:1",
+      "record_index": 2775,
+      "caption_index": 1,
+      "caption": "toy touching babys face",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000157714.jpg",
+      "height": 480,
+      "width": 640
+    },
+    {
+      "sample_id": "3030:2",
+      "record_index": 3030,
+      "caption_index": 2,
+      "caption": "black sleeve",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000119093.jpg",
+      "height": 640,
+      "width": 425
+    },
+    {
+      "sample_id": "3308:1",
+      "record_index": 3308,
+      "caption_index": 1,
+      "caption": "light brown next to teddy",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000079722.jpg",
+      "height": 428,
+      "width": 640
+    },
+    {
+      "sample_id": "3477:1",
+      "record_index": 3477,
+      "caption_index": 1,
+      "caption": "green player",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000053672.jpg",
+      "height": 427,
+      "width": 640
+    },
+    {
+      "sample_id": "284:1",
+      "record_index": 284,
+      "caption_index": 1,
+      "caption": "baby elephant",
+      "image_name": "mscoco/images/train2014/COCO_train2014_000000537720.jpg",
+      "height": 427,
+      "width": 640
+    }
+  ]
+}
