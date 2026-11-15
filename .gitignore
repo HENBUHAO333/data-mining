@@ -43,3 +43,6 @@ runs/
 *.log
 *.out
 *.synctex.gz
+
+# Generated trajectory analysis
+/analysis_outputs/

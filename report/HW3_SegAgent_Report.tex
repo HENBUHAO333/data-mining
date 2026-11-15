@@ -77,6 +77,15 @@ The first weights expressions by union size; the second weights expressions equa
 \end{table}
 All 100 requested expressions were scored, and each produced a nonempty recorded trajectory. Eleven had zero IoU; zero IoU does not imply an empty prediction. The per-expression median was 86.26\%. The evaluation loop took about 34 minutes 20 seconds, or 20.6 seconds per expression, excluding initial model loading. One-second GPU-utilization samples between the first and last completed checkpoints averaged 21.08\%; the largest sampled GPU memory usage was 21,475 MiB. These figures are measurements for this run, not universal hardware requirements.
 
+\textbf{Trajectory analysis.} We analyze prefixes of the saved seven-step trajectories on the same fixed 100-expression subset (Figure~\ref{fig:trajectory}). cIoU rises from 62.95\% after the first step to 68.95\% after the seventh, while mean IoU changes from 71.89\% to 72.11\%; both vary non-monotonically across steps. Of the 15 expressions with first-step IoU below 10\%, three reach at least 50\% at step seven. This exploratory threshold measures low overlap, which can have causes other than selecting the wrong instance. Of the 11 expressions with zero final IoU, ten have zero overlap at every recorded step. Relative to step one, final IoU improves by more than one percentage point for 26 expressions, decreases by more than one point for 42, and changes by at most one point for 32. These descriptive counts are not population estimates.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\textwidth]{trajectory_analysis.pdf}
+ \caption{Analysis of prefixes from the same seven-step trajectories, not independently rerun click-budget experiments. Left: aggregate cIoU and mean IoU by recorded step. Right: first- versus seventh-step IoU; multiple points overlap at the origin. Dotted lines mark the exploratory 10\% and 50\% thresholds.}
+ \label{fig:trajectory}
+\end{figure}
+
 The model-score rule parses the \emph{Current IOU} text, selects its maximum, and maps the selected step to the preceding mask (with a first-mask fallback at step zero). All 700 of 700 step scores were parsed, and all 100 samples were scored. The higher local score is an offline comparison on the same trajectories, not a new model run. The indexing assumes that a score describes the mask before the corresponding action; the paper also considers an initial mask and the final state, so exact equivalence to its output-selection procedure remains unverified. The paper reports 72.49\% cIoU on full RefCOCO+ validation \cite{zhu2025segagent}; neither of our image-balanced subset scores is directly comparable to that reference, and their difference cannot establish full reproduction. The environment archive has been saved, but restoration on a fresh machine remains unverified.
 
 \begin{figure}[t]
@@ -85,7 +94,9 @@ The model-score rule parses the \emph{Current IOU} text, selects its maximum, an
  \caption{An inspected failure for ``gray shirt bald opening door.'' Left: image. Center: ground truth (green). Right: final prediction (red), ground truth (green), and recorded clicks. The predicted object is the woman on the left instead of the man on the right.}
  \label{fig:failure}
 \end{figure}
+\begin{samepage}
 \textbf{Qualitative diagnosis.} In Figure~\ref{fig:failure}, all recorded clicks lie near the wrong person and the predicted mask has zero overlap with the target. This is evidence of an instance-selection failure in this example; it does not establish the cause of all eleven zero-IoU cases. A full-split run, a verification of checkpoint provenance and paper output-selection rules, and a larger error analysis remain necessary before claiming reproduction of the paper's main result.
+\end{samepage}
 
 \section{Future Plan}
 \textbf{Hypothesis and method.} Train a lightweight preference scorer to compare two candidate next actions conditioned on the image, expression, current mask, and candidate resulting masks. On \emph{training} images, generate candidate actions from the frozen baseline and label a pair using the change in ground-truth IoU after each action. For candidates $a^+$ and $a^-$ with a sufficiently large reward gap, fit a pairwise logistic objective
@@ -97,7 +108,7 @@ At inference, use the learned score without ground truth to select among a small
 \textbf{Evaluation plan.} Freeze a held-out evaluation list before model selection; use training data for preference labels and a separate development split for thresholds. Compare (1) the released one-candidate baseline, (2) the paper-style predicted-quality selection after implementing and verifying it, and (3) preference-guided selection with the same maximum click and compute budgets. Report full-split cIoU and mean IoU when resources allow, along with tool calls, wall-clock time, and GPU cost. For wrong-object recovery, predefine an evaluation protocol using labeled target-instance overlap after the initial action and measure the fraction of initially wrong cases that recover above a specified IoU threshold. Report the number of such cases and uncertainty, and analyze masks without using validation ground truth for action selection. Ablate pairwise scoring, adaptive candidate count, and compute budget. A matched-compute comparison is essential because larger candidate sets alone can improve results.
 
 \section*{Reproducibility and disclosure}
-\textbf{Code.} GitHub repository: \url{https://github.com/HENBUHAO333/data-mining}. The repository contains source patches, environment and command instructions, the sample list, saved prediction trajectories, metrics, and links to externally hosted model weights and data.
+\textbf{Code.} GitHub repository: \url{https://github.com/HENBUHAO333/data-mining}. The repository contains source patches, environment and command instructions, the sample list, saved prediction trajectories, metrics, a trajectory analysis script, and links to externally hosted model weights and data.
 
 \textbf{Generative AI use.} OpenAI ChatGPT/Codex was used. Selected queries, translated from Chinese, were: ``Find the SegAgent and SimpleClick weights, RefCOCO+ annotations, and corresponding images''; and ``Inspect the 0\% sample and add per-sample saving and resumption to the evaluation program.'' Claude Code was also used for improvement suggestions.
 

@@ -61,3 +61,13 @@ python3 -m unittest discover -s tests -v
 ```
 
 The tests exercise journal interruption and resume, integrity checks, and the single-writer lock. The offline-scoring test additionally requires PyTorch, NumPy, pycocotools, and tqdm; it runs on CPU using the committed predictions. The GPU integration test and a new full experiment require the external models and data.
+
+## Trajectory analysis
+
+The committed `results/trajectory_summary.json` and `results/trajectory_per_sample.csv` describe the seven recorded masks per expression. To regenerate the statistics and two-panel figure on CPU, install NumPy, pycocotools, and Matplotlib, then run:
+
+```bash
+python scripts/analyze_trajectories.py results/predictions.json --output-dir /tmp/segagent-trajectory-analysis
+```
+
+The curves use prefixes of the same seven-step runs, not independently rerun click budgets. A first-step IoU below 10% is a low-overlap proxy, not proof of a wrong object. The 100-image subset and the thresholds are exploratory.
