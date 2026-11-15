@@ -94,9 +94,9 @@ The model-score rule parses the \emph{Current IOU} text, selects its maximum, an
  \caption{An inspected failure for ``gray shirt bald opening door.'' Left: image. Center: ground truth (green). Right: final prediction (red), ground truth (green), and recorded clicks. The predicted object is the woman on the left instead of the man on the right.}
  \label{fig:failure}
 \end{figure}
-\begin{samepage}
+\noindent\begin{minipage}{\textwidth}
 \textbf{Qualitative diagnosis.} In Figure~\ref{fig:failure}, all recorded clicks lie near the wrong person and the predicted mask has zero overlap with the target. This is evidence of an instance-selection failure in this example; it does not establish the cause of all eleven zero-IoU cases. A full-split run, a verification of checkpoint provenance and paper output-selection rules, and a larger error analysis remain necessary before claiming reproduction of the paper's main result.
-\end{samepage}
+\end{minipage}
 
 \section{Future Plan}
 \textbf{Hypothesis and method.} Train a lightweight preference scorer to compare two candidate next actions conditioned on the image, expression, current mask, and candidate resulting masks. On \emph{training} images, generate candidate actions from the frozen baseline and label a pair using the change in ground-truth IoU after each action. For candidates $a^+$ and $a^-$ with a sufficiently large reward gap, fit a pairwise logistic objective
