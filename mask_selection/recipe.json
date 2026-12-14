@@ -1,0 +1,10 @@
+{
+  "seed":20261214, "seeds":[17,29,43], "samples":3,
+  "max_new_tokens":128, "temperature":1.0, "top_p":0.9,
+  "fit":4000, "calib":500, "eval":500, "pilot":500,
+  "steps":80, "hidden":64, "pca":64, "lr":0.001, "batch":128, "patience":12,
+  "thresholds":[0.0,1.0,2.0,5.0,10.0],
+  "methods":["geometry","visual","semantic","fusion","fusion_clicks"],
+  "optional":"fusion_refine",
+  "primary":"fusion"
+}

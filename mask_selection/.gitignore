@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/
+payload_manifest.json
+runs/
+.DS_Store
