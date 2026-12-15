@@ -1,0 +1,158 @@
+{
+  "scope": "First-mask analysis of the supplied dataset. Smaller K values reuse K=8 trajectory prefixes, not independent timed runs.",
+  "samples": 300,
+  "by_k": {
+    "1": {
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.0,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "pairwise": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      }
+    },
+    "2": {
+      "mean_model_calls": 3.1666666666666665,
+      "mean_segmentation_calls": 1.1666666666666667,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.6950139225920547,
+        "mean_iou": 0.7385406766624453,
+        "hits_at_50": 250
+      },
+      "pairwise": {
+        "ciou": 0.6950609568980418,
+        "mean_iou": 0.7385993179058693,
+        "hits_at_50": 250
+      }
+    },
+    "3": {
+      "mean_model_calls": 4.416666666666667,
+      "mean_segmentation_calls": 1.4166666666666667,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.6962480628606383,
+        "mean_iou": 0.7419062574020419,
+        "hits_at_50": 252
+      },
+      "pairwise": {
+        "ciou": 0.6950511565370099,
+        "mean_iou": 0.7397643678775037,
+        "hits_at_50": 251
+      }
+    },
+    "4": {
+      "mean_model_calls": 6.243333333333333,
+      "mean_segmentation_calls": 2.243333333333333,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.6912569126168817,
+        "mean_iou": 0.7422743953863236,
+        "hits_at_50": 252
+      },
+      "pairwise": {
+        "ciou": 0.6955725006095307,
+        "mean_iou": 0.7403477480308485,
+        "hits_at_50": 251
+      }
+    },
+    "5": {
+      "mean_model_calls": 7.613333333333333,
+      "mean_segmentation_calls": 2.6133333333333333,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.690795224536326,
+        "mean_iou": 0.7436380049477986,
+        "hits_at_50": 253
+      },
+      "pairwise": {
+        "ciou": 0.6981199977684415,
+        "mean_iou": 0.7419290142942612,
+        "hits_at_50": 252
+      }
+    },
+    "6": {
+      "mean_model_calls": 9.066666666666666,
+      "mean_segmentation_calls": 3.066666666666667,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.6909423501321653,
+        "mean_iou": 0.7454429427147679,
+        "hits_at_50": 254
+      },
+      "pairwise": {
+        "ciou": 0.7001543728066391,
+        "mean_iou": 0.7437781133795661,
+        "hits_at_50": 253
+      }
+    },
+    "7": {
+      "mean_model_calls": 10.46,
+      "mean_segmentation_calls": 3.46,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.6927540900615048,
+        "mean_iou": 0.7458797099558061,
+        "hits_at_50": 254
+      },
+      "pairwise": {
+        "ciou": 0.698813725811936,
+        "mean_iou": 0.7426401497015148,
+        "hits_at_50": 253
+      }
+    },
+    "8": {
+      "mean_model_calls": 11.93,
+      "mean_segmentation_calls": 3.93,
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "self_score": {
+        "ciou": 0.7049682116667537,
+        "mean_iou": 0.7439853036833715,
+        "hits_at_50": 253
+      },
+      "pairwise": {
+        "ciou": 0.7062616598091803,
+        "mean_iou": 0.7405365770603252,
+        "hits_at_50": 252
+      }
+    }
+  }
+}

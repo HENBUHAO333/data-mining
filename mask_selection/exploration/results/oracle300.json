@@ -1,0 +1,64 @@
+{
+  "note": "Oracle recall uses ground truth and is an upper bound, not a selector result.",
+  "samples": 300,
+  "iou_threshold": 0.5,
+  "oracle_recall_at_k": {
+    "1": {
+      "hits": 248,
+      "rate": 0.8266666666666667
+    },
+    "2": {
+      "hits": 251,
+      "rate": 0.8366666666666667
+    },
+    "3": {
+      "hits": 254,
+      "rate": 0.8466666666666667
+    },
+    "4": {
+      "hits": 256,
+      "rate": 0.8533333333333334
+    },
+    "5": {
+      "hits": 257,
+      "rate": 0.8566666666666667
+    },
+    "6": {
+      "hits": 259,
+      "rate": 0.8633333333333333
+    },
+    "7": {
+      "hits": 259,
+      "rate": 0.8633333333333333
+    },
+    "8": {
+      "hits": 259,
+      "rate": 0.8633333333333333
+    }
+  },
+  "greedy_hits": 248,
+  "self_score_selection_hits": 253,
+  "cIoU": {
+    "greedy": 0.6826654196565457,
+    "oracle": 0.7148694341165454,
+    "self_score": 0.7049682116667537
+  },
+  "mean_iou": {
+    "greedy": 0.7329746666666666,
+    "oracle": 0.766963,
+    "self_score": 0.7439833333333333
+  },
+  "valid_candidates": 1350,
+  "requested_candidates": 2400,
+  "mean_distinct_clicks": 3.93,
+  "mean_distinct_masks": 1.26,
+  "exact_duplicate_click_rate": 0.12666666666666668,
+  "model_calls": 3579,
+  "segmentation_calls": 1179,
+  "seconds_per_call": {
+    "generate": 0.6854788414524713,
+    "segment": 0.08833396776505857,
+    "score": 0.7334360777188339
+  },
+  "mean_wall_seconds_per_sample": 8.719091717811922
+}

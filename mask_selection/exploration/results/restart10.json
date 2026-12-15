@@ -1,0 +1,407 @@
+{
+  "scope": "Previously inspected 10-image development pilot; exploratory only",
+  "n": 10,
+  "new_restart_valid_count": 6,
+  "prior_restart_valid_count": 8,
+  "feasibility_signal": false,
+  "prior_first_mask_matches": 2,
+  "prior_refine_mask_matches": 1,
+  "restart_wins_over_005": 0,
+  "restart_losses_over_005": 2,
+  "methods": {
+    "first": {
+      "ciou": 0.7573870950196712,
+      "mean_iou": 0.7537948569196001
+    },
+    "refine": {
+      "ciou": 0.7167256920987806,
+      "mean_iou": 0.7691555865657895
+    },
+    "restart": {
+      "ciou": 0.6452738972426899,
+      "mean_iou": 0.6816301895907155
+    }
+  },
+  "rows": [
+    {
+      "image_id": 430244,
+      "scores": {
+        "first": {
+          "intersection": 24747,
+          "union": 26209,
+          "iou": 0.9442176351634934
+        },
+        "refine": {
+          "intersection": 24690,
+          "union": 26023,
+          "iou": 0.9487760826960765
+        },
+        "restart": {
+          "intersection": 24747,
+          "union": 26209,
+          "iou": 0.9442176351634934
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": false,
+      "prior_restart_valid": false,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.004558447532583054,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 1,
+        "diagnostic_elapsed_seconds": 0.9540060111321509,
+        "initial_generation_seconds": 0.7174496168736368,
+        "initial_segmentation_seconds": 0.14382881298661232
+      }
+    },
+    {
+      "image_id": 187119,
+      "scores": {
+        "first": {
+          "intersection": 40712,
+          "union": 42776,
+          "iou": 0.951748644099495
+        },
+        "refine": {
+          "intersection": 39836,
+          "union": 42326,
+          "iou": 0.9411709114964797
+        },
+        "restart": {
+          "intersection": 40712,
+          "union": 42776,
+          "iou": 0.951748644099495
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": false,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": true,
+        "refine": false
+      },
+      "restart_minus_refine_iou": 0.01057773260301531,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 1,
+        "diagnostic_elapsed_seconds": 0.9252672479487956,
+        "initial_generation_seconds": 0.4172207568772137,
+        "initial_segmentation_seconds": 0.0284932020585984
+      }
+    },
+    {
+      "image_id": 88647,
+      "scores": {
+        "first": {
+          "intersection": 11258,
+          "union": 11767,
+          "iou": 0.9567434350301691
+        },
+        "refine": {
+          "intersection": 11380,
+          "union": 11740,
+          "iou": 0.969335604770017
+        },
+        "restart": {
+          "intersection": 11244,
+          "union": 11746,
+          "iou": 0.9572620466541801
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": true,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": true,
+        "refine": true
+      },
+      "restart_minus_refine_iou": -0.01207355811583688,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 2,
+        "diagnostic_elapsed_seconds": 1.0062632272019982,
+        "initial_generation_seconds": 0.43418914801441133,
+        "initial_segmentation_seconds": 0.028745011892169714
+      }
+    },
+    {
+      "image_id": 430731,
+      "scores": {
+        "first": {
+          "intersection": 24404,
+          "union": 25726,
+          "iou": 0.9486122988416388
+        },
+        "refine": {
+          "intersection": 24286,
+          "union": 25480,
+          "iou": 0.9531397174254317
+        },
+        "restart": {
+          "intersection": 24404,
+          "union": 25726,
+          "iou": 0.9486122988416388
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": false,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.004527418583792908,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 1,
+        "diagnostic_elapsed_seconds": 0.9760979688726366,
+        "initial_generation_seconds": 0.4434308100026101,
+        "initial_segmentation_seconds": 0.02850225195288658
+      }
+    },
+    {
+      "image_id": 281051,
+      "scores": {
+        "first": {
+          "intersection": 15302,
+          "union": 21250,
+          "iou": 0.7200941176470588
+        },
+        "refine": {
+          "intersection": 15135,
+          "union": 22256,
+          "iou": 0.6800413371675054
+        },
+        "restart": {
+          "intersection": 0,
+          "union": 23901,
+          "iou": 0.0
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": true,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.6800413371675054,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 2,
+        "diagnostic_elapsed_seconds": 1.0166415937710553,
+        "initial_generation_seconds": 0.44526943704113364,
+        "initial_segmentation_seconds": 0.028527981135994196
+      }
+    },
+    {
+      "image_id": 86750,
+      "scores": {
+        "first": {
+          "intersection": 53754,
+          "union": 59068,
+          "iou": 0.9100358908376787
+        },
+        "refine": {
+          "intersection": 51697,
+          "union": 56821,
+          "iou": 0.9098220728251879
+        },
+        "restart": {
+          "intersection": 53754,
+          "union": 59068,
+          "iou": 0.9100358908376787
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": false,
+      "prior_restart_valid": false,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": 0.00021381801249076293,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 1,
+        "diagnostic_elapsed_seconds": 0.9255506889894605,
+        "initial_generation_seconds": 0.4296281710267067,
+        "initial_segmentation_seconds": 0.028583452105522156
+      }
+    },
+    {
+      "image_id": 336503,
+      "scores": {
+        "first": {
+          "intersection": 21,
+          "union": 28823,
+          "iou": 0.0007285848107414218
+        },
+        "refine": {
+          "intersection": 92,
+          "union": 48459,
+          "iou": 0.0018985121442869229
+        },
+        "restart": {
+          "intersection": 7,
+          "union": 50553,
+          "iou": 0.00013846853797005123
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": true,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.0017600436063168717,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 2,
+        "diagnostic_elapsed_seconds": 1.006451987894252,
+        "initial_generation_seconds": 0.404074199963361,
+        "initial_segmentation_seconds": 0.0285981809720397
+      }
+    },
+    {
+      "image_id": 363671,
+      "scores": {
+        "first": {
+          "intersection": 6795,
+          "union": 25464,
+          "iou": 0.2668473138548539
+        },
+        "refine": {
+          "intersection": 10836,
+          "union": 25503,
+          "iou": 0.4248911892718504
+        },
+        "restart": {
+          "intersection": 6674,
+          "union": 25164,
+          "iou": 0.2652201557780957
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": true,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.15967103349375467,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 2,
+        "diagnostic_elapsed_seconds": 0.9431358010042459,
+        "initial_generation_seconds": 0.4049622630700469,
+        "initial_segmentation_seconds": 0.028537792153656483
+      }
+    },
+    {
+      "image_id": 72995,
+      "scores": {
+        "first": {
+          "intersection": 16934,
+          "union": 18611,
+          "iou": 0.90989199935522
+        },
+        "refine": {
+          "intersection": 17288,
+          "union": 18555,
+          "iou": 0.9317165184586365
+        },
+        "restart": {
+          "intersection": 17215,
+          "union": 18664,
+          "iou": 0.9223639091298756
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": true,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.009352609328760808,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 2,
+        "diagnostic_elapsed_seconds": 1.0624154268298298,
+        "initial_generation_seconds": 0.4595230179838836,
+        "initial_segmentation_seconds": 0.028514632023870945
+      }
+    },
+    {
+      "image_id": 443084,
+      "scores": {
+        "first": {
+          "intersection": 14949,
+          "union": 16091,
+          "iou": 0.9290286495556522
+        },
+        "refine": {
+          "intersection": 14828,
+          "union": 15931,
+          "iou": 0.930763919402423
+        },
+        "restart": {
+          "intersection": 14780,
+          "union": 16123,
+          "iou": 0.9167028468647274
+        }
+      },
+      "initial_valid": true,
+      "restart_valid": true,
+      "prior_restart_valid": true,
+      "matches_prior_masks": {
+        "first": false,
+        "refine": false
+      },
+      "restart_minus_refine_iou": -0.014061072537695618,
+      "cost": {
+        "initial_model_calls": 1,
+        "initial_segmentation_calls": 1,
+        "diagnostic_replay_segmentation_calls": 1,
+        "branch_generation_calls": 2,
+        "branch_segmentation_calls": 2,
+        "diagnostic_elapsed_seconds": 1.0195892739575356,
+        "initial_generation_seconds": 0.4172024969011545,
+        "initial_segmentation_seconds": 0.028534562094137073
+      }
+    }
+  ]
+}

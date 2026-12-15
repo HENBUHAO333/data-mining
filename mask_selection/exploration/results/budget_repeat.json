@@ -1,0 +1,128 @@
+{
+  "scope": "150 train / 50 dev, K=1 vs K=2 with three sampled alternatives per image; exploratory development evidence, not final test",
+  "n_images": 200,
+  "n_train": 150,
+  "n_dev": 50,
+  "label": "mean of three per-image IoU(K2 self-score selection) - IoU(K1 greedy)",
+  "features": [
+    "image_aspect",
+    "mask_area_fraction",
+    "bbox_width_fraction",
+    "bbox_height_fraction",
+    "mask_bbox_fill",
+    "centroid_x",
+    "centroid_y",
+    "click_x",
+    "click_y",
+    "click_positive",
+    "click_inside_mask",
+    "caption_word_count",
+    "word_left",
+    "word_right",
+    "word_top",
+    "word_bottom",
+    "word_red",
+    "word_green",
+    "word_blue",
+    "word_white",
+    "word_black",
+    "word_yellow"
+  ],
+  "model": "StandardScaler + Ridge(alpha=10)",
+  "train_prediction_p75_threshold": 0.008039330422057341,
+  "area_rule_train_p25_threshold": 0.049839185996563576,
+  "dev_gain_prediction_mae": 0.007589223956708524,
+  "dev_gain_prediction_spearman": -0.23781084763263347,
+  "dev_gate_ciou_delta_vs_k1_95pct_pp": [
+    -0.09765149718330157,
+    0.0
+  ],
+  "random_gate": {
+    "draws": 10000,
+    "accepted": 5965,
+    "matched_expand_count": 12,
+    "target_total_model_calls": 234.0,
+    "max_call_difference": 3,
+    "available": true,
+    "mean_ciou_pct": 75.25991088010531,
+    "ciou_2_5_97_5_percentiles": [
+      75.22340517294494,
+      75.2887139249175
+    ]
+  },
+  "metrics": {
+    "greedy_k1": {
+      "n": 150,
+      "cIoU_pct": 75.26206264907393,
+      "mean_IoU_pct": 77.66448632100061,
+      "intersection": 4883613,
+      "union": 6488811,
+      "expand_count": 0,
+      "mean_cost": {
+        "generation_calls": 1.0,
+        "self_score_calls": 0.0,
+        "segmentation_calls": 1.0,
+        "model_calls": 1.0
+      }
+    },
+    "fixed_k2_self_score": {
+      "n": 150,
+      "cIoU_pct": 75.25146163882523,
+      "mean_IoU_pct": 77.71764895037192,
+      "intersection": 4885732,
+      "union": 6492541,
+      "expand_count": 50,
+      "mean_cost": {
+        "generation_calls": 2.0,
+        "self_score_calls": 1.4133333333333333,
+        "segmentation_calls": 1.4133333333333333,
+        "model_calls": 3.4133333333333336
+      }
+    },
+    "area_rule": {
+      "n": 150,
+      "cIoU_pct": 75.25576174701106,
+      "mean_IoU_pct": 77.6595447972735,
+      "intersection": 4883676,
+      "union": 6489438,
+      "expand_count": 10,
+      "mean_cost": {
+        "generation_calls": 1.2,
+        "self_score_calls": 0.25333333333333335,
+        "segmentation_calls": 1.0533333333333332,
+        "model_calls": 1.4533333333333334
+      }
+    },
+    "multi_trajectory_gate": {
+      "n": 150,
+      "cIoU_pct": 75.2318832229773,
+      "mean_IoU_pct": 77.66448632100061,
+      "intersection": 4883613,
+      "union": 6491414,
+      "expand_count": 12,
+      "mean_cost": {
+        "generation_calls": 1.24,
+        "self_score_calls": 0.32,
+        "segmentation_calls": 1.08,
+        "model_calls": 1.56
+      }
+    },
+    "same_count_cost_matched_random": {
+      "mean_ciou_pct": 75.25991088010531,
+      "expand_count": 12
+    }
+  },
+  "enter_final150_gate_passed": false,
+  "gate_rule": "Enter final150 only if dev Gate cIoU exceeds K1 and cost-matched random mean, with image-bootstrap lower bound above -1.0 pp.",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2"
+  },
+  "limits": [
+    "Development 200 images were previously used in project exploration.",
+    "The 50-image dev split is not independent final evidence.",
+    "cIoU aggregates intersections/unions; expected-gain labels use mean per-image IoU.",
+    "Logged candidate generation was offline; online runtime is not re-measured here."
+  ]
+}

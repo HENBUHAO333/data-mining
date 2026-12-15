@@ -1,0 +1,30 @@
+{
+  "name": "decision_heads_v2_20261212",
+  "seeds": [17, 29, 43],
+  "jobs": ["linear_huber", "mlp_huber", "mlp_risk", "mlp_pairwise"],
+  "candidate_count": 4,
+  "generation_seed": 20261212,
+  "temperature": 1.0,
+  "top_p": 0.9,
+  "max_new_tokens": 128,
+  "pca_components": 64,
+  "hidden_dim": 64,
+  "dropout": 0.2,
+  "epochs": 120,
+  "patience": 15,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "neutral_epsilon": 0.01,
+  "huber_beta": 0.05,
+  "thresholds": {
+    "huber": [0.0, 0.005, 0.01, 0.02],
+    "risk": [0.0, 0.1, 0.25, 0.5],
+    "pairwise": [0.0, 0.1, 0.25, 0.5]
+  },
+  "minimum_train_alternatives": 100,
+  "minimum_calibration_alternatives": 20,
+  "feature_version": "qwen-last-action-v1+precall-geometry-v1",
+  "uses_candidate_mask_features": false,
+  "scope": "frozen backbone; train decision heads only; no RL, LoRA, prompt-format experiment or final-test evaluation"
+}

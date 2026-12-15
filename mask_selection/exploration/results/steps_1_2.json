@@ -1,0 +1,64 @@
+{
+  "scope": "Exploratory saved prefixes on the same 300 images used for first-mask evaluation. Self-score selector, not pairwise ranker.",
+  "n": 300,
+  "bootstrap_seed": 20261201,
+  "steps": {
+    "1": {
+      "greedy": {
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "hits_at_50": 248
+      },
+      "sample_selfscore": {
+        "ciou": 0.7049682116667537,
+        "mean_iou": 0.7439853036833715,
+        "hits_at_50": 253
+      },
+      "ciou_difference": 0.022302792010208017,
+      "ciou_difference_bootstrap_95pct": [
+        -0.0024206610668401573,
+        0.05013699007855236
+      ],
+      "improved_over_1pp": 26,
+      "degraded_over_1pp": 18
+    },
+    "2": {
+      "greedy": {
+        "ciou": 0.7016910419995231,
+        "mean_iou": 0.7356301393018372,
+        "hits_at_50": 247
+      },
+      "sample_selfscore": {
+        "ciou": 0.7193217120970046,
+        "mean_iou": 0.7482037735988258,
+        "hits_at_50": 251
+      },
+      "ciou_difference": 0.017630670097481427,
+      "ciou_difference_bootstrap_95pct": [
+        -0.0038681223113976645,
+        0.041846541187862706
+      ],
+      "improved_over_1pp": 31,
+      "degraded_over_1pp": 18
+    },
+    "7": {
+      "greedy": {
+        "ciou": 0.7248935759364666,
+        "mean_iou": 0.7442841706555228,
+        "hits_at_50": 251
+      },
+      "sample_selfscore": {
+        "ciou": 0.7170065486610003,
+        "mean_iou": 0.7428088485067116,
+        "hits_at_50": 251
+      },
+      "ciou_difference": -0.007887027275466307,
+      "ciou_difference_bootstrap_95pct": [
+        -0.022518889960145127,
+        0.0059124701113931095
+      ],
+      "improved_over_1pp": 30,
+      "degraded_over_1pp": 34
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "scope": "Previously inspected 300-image validation subset; exploratory CPU replay, not an independent final test.",
+  "n_images": 300,
+  "n_invalid_first": 0,
+  "invalid_candidates": 1050,
+  "duplicate_candidates": 171,
+  "score_attempt_ambiguity": 0,
+  "development_overlap_images": 0,
+  "frozen_model_training_replay_matches": 200,
+  "threshold": 0.03674992137491695,
+  "area_rule_threshold": 0.050525616253372194,
+  "methods": {
+    "greedy_k1": {
+      "n_images": 300,
+      "ciou": 0.6826654196565457,
+      "mean_iou": 0.7329745509119606,
+      "hits_at_iou_05": 248,
+      "mean_model_calls": 1.0,
+      "mean_segmentation_calls": 1.0,
+      "expand_count": 0
+    },
+    "fixed_k2": {
+      "n_images": 300,
+      "ciou": 0.6950139225920547,
+      "mean_iou": 0.7385406766624453,
+      "hits_at_iou_05": 250,
+      "mean_model_calls": 3.1666666666666665,
+      "mean_segmentation_calls": 1.1666666666666667
+    },
+    "fixed_k8": {
+      "n_images": 300,
+      "ciou": 0.7049682116667537,
+      "mean_iou": 0.7439853036833715,
+      "hits_at_iou_05": 253,
+      "mean_model_calls": 11.93,
+      "mean_segmentation_calls": 3.93,
+      "expand_count": 300
+    },
+    "area_rule": {
+      "n_images": 300,
+      "ciou": 0.6883973579310446,
+      "mean_iou": 0.7450241187376692,
+      "hits_at_iou_05": 252,
+      "mean_model_calls": 3.71,
+      "mean_segmentation_calls": 1.7633333333333334,
+      "expand_count": 73
+    },
+    "learned_gate": {
+      "n_images": 300,
+      "ciou": 0.6901681824265368,
+      "mean_iou": 0.7359609784459116,
+      "hits_at_iou_05": 249,
+      "mean_model_calls": 3.6033333333333335,
+      "mean_segmentation_calls": 1.6833333333333333,
+      "expand_count": 72
+    }
+  },
+  "random_gate_matched_to_learned": {
+    "draws": 10000,
+    "accepted": 7902,
+    "available": true,
+    "matched_expand_count": 72,
+    "target_total_model_calls": 1081,
+    "max_absolute_difference_calls": 12,
+    "mean_ciou": 0.6877242942853914,
+    "ciou_2_5_and_97_5_percentiles": [
+      0.6778331093406561,
+      0.7000084537604769
+    ],
+    "mean_model_calls": 3.6145342951151607,
+    "mean_segmentation_calls": 1.6945342951151605
+  },
+  "bootstrap_95_gate_minus_k1": [
+    -0.009821857120728849,
+    0.028520168898738932
+  ],
+  "bootstrap_95_gate_minus_k8": [
+    -0.03486099235146734,
+    0.0025141050758762415
+  ],
+  "bootstrap_draws": 5000,
+  "score_quality": {
+    "eligible_images": 300,
+    "mean_absolute_error": 0.06273506459754474,
+    "spearman": -0.017066683651710428,
+    "k8_gain_gt_005_total": 18,
+    "k8_gain_gt_005_expanded": 3,
+    "k8_loss_gt_005_total": 10,
+    "k8_loss_gt_005_expanded": 2
+  },
+  "cost_note": "Counterfactual cached prefix call counts; no new model inference, token counts, gate CPU time, second-click costs, or end-to-end wall-time measurements."
+}

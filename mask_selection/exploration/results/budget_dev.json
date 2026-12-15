@@ -1,0 +1,79 @@
+{
+  "scope": "Exploratory offline first-mask replay on previously used 150/50 development split; not final or online validation.",
+  "n_train": 150,
+  "n_development": 50,
+  "selector": "existing model self-score selector for K=2/K=8",
+  "threshold": 0.03674992137491695,
+  "training_expand_count": 38,
+  "development_expand_count": 10,
+  "area_rule_training_threshold": 0.050525616253372194,
+  "target": "single-realization IoU(K8 self-score selection) - IoU(K1 greedy)",
+  "development_regression_mae": 0.05264007622711297,
+  "development_spearman": -0.18881121522846264,
+  "methods": {
+    "greedy_k1": {
+      "n_images": 50,
+      "expand_count": 0,
+      "ciou": 0.7526035261110875,
+      "mean_iou": 0.7767433532279849,
+      "iou_at_least_05": 44,
+      "mean_model_calls": 1.0,
+      "mean_segmentation_calls": 1.0
+    },
+    "fixed_k2": {
+      "n_images": 50,
+      "ciou": 0.7526788695064333,
+      "mean_iou": 0.7767517362541243,
+      "mean_model_calls": 3.24,
+      "mean_segmentation_calls": 1.24
+    },
+    "fixed_k8": {
+      "n_images": 50,
+      "expand_count": 50,
+      "ciou": 0.7794724098118271,
+      "mean_iou": 0.8058895059645864,
+      "iou_at_least_05": 45,
+      "mean_model_calls": 11.98,
+      "mean_segmentation_calls": 3.98
+    },
+    "area_rule": {
+      "n_images": 50,
+      "expand_count": 10,
+      "ciou": 0.7535354972985862,
+      "mean_iou": 0.7800469353823396,
+      "iou_at_least_05": 44,
+      "mean_model_calls": 3.22,
+      "mean_segmentation_calls": 1.62
+    },
+    "learned_gate": {
+      "n_images": 50,
+      "expand_count": 10,
+      "ciou": 0.765027867587583,
+      "mean_iou": 0.7920453063195736,
+      "iou_at_least_05": 45,
+      "mean_model_calls": 3.22,
+      "mean_segmentation_calls": 1.62
+    }
+  },
+  "random_gate_matched_to_learned": {
+    "draws": 10000,
+    "accepted": 5066,
+    "matched_expand_count": 10,
+    "target_total_model_calls": 161,
+    "max_absolute_difference_calls": 2,
+    "available": true,
+    "mean_ciou": 0.7580014992310707,
+    "ciou_2_5_and_97_5_percentiles": [
+      0.7525405505059597,
+      0.7779412085631685
+    ],
+    "mean_model_calls": 3.216356099486775
+  },
+  "learned_minus_greedy_ciou_bootstrap_95": [
+    -5.2124393286612225e-06,
+    0.04333310201131415
+  ],
+  "bootstrap_draws": 5000,
+  "random_seed": 20261209,
+  "cost_note": "Historical counterfactual call reconstructions only; greedy/gate K1 does not call self-score. No live execution, gate runtime, candidate-generation or second-click wall time is measured."
+}

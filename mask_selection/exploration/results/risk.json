@@ -1,0 +1,240 @@
+{
+  "scope": "CPU-only exploratory selective decision replay; no GPU or Runpod action.",
+  "target": "per-image IoU(K=2 self-score-selected cached outcome) minus IoU(K=1).",
+  "model": {
+    "kind": "StandardScaler + Ridge",
+    "alpha": 10.0,
+    "training_images": 150,
+    "feature_names": [
+      "image_aspect",
+      "mask_area_fraction",
+      "bbox_width_fraction",
+      "bbox_height_fraction",
+      "mask_bbox_fill",
+      "centroid_x",
+      "centroid_y",
+      "click_x",
+      "click_y",
+      "click_positive",
+      "click_inside_mask",
+      "caption_word_count",
+      "word_left",
+      "word_right",
+      "word_top",
+      "word_bottom",
+      "word_red",
+      "word_green",
+      "word_blue",
+      "word_white",
+      "word_black",
+      "word_yellow"
+    ],
+    "uncertainty_rule": "75th percentile absolute leave-one-out residual on train150; empirical proxy, not calibrated.",
+    "uncertainty_radius": 0.02683582592630742,
+    "loo_mae": 0.025485298100471978,
+    "loo_error_quantiles": {
+      "0.5": 0.01231173838201178,
+      "0.75": 0.02683582592630742,
+      "0.9": 0.05271956564580523,
+      "0.95": 0.07044436430379647
+    },
+    "train_k2_harms_below_minus_0_05": 1,
+    "train_k2_negative_outcomes": 3,
+    "train_k2_gains_above_plus_0_05": 1,
+    "train_k2_gain_mean": 0.00627973464408671,
+    "train_k2_gain_sd": 0.07841106761941427
+  },
+  "decision_rule": {
+    "refine": "predicted_gain - uncertainty_radius > 0",
+    "keep": "predicted_gain + uncertainty_radius < 0",
+    "ask_human": "otherwise; falls back to K=1 in reported automatic metrics"
+  },
+  "results": {
+    "dev50": {
+      "scope": "Previously explored data; diagnostic only, not an independent final evaluation.",
+      "k1": {
+        "n_images": 50,
+        "ciou": 0.7526035261110875,
+        "mean_iou": 0.7767433532279849,
+        "iou_at_least_0_5": 44,
+        "mean_model_calls": 2.0,
+        "mean_simpleclick_calls": 1.0,
+        "actions": {
+          "KEEP": 50,
+          "REFINE": 0,
+          "ASK_HUMAN": 0
+        },
+        "automated_coverage": 1.0,
+        "ask_rate": 0.0,
+        "refine_mean_actual_delta_iou": null,
+        "refine_improvements_gt_0_05": 0,
+        "refine_harms_lt_minus_0_05": 0,
+        "refine_harm_rate_lt_minus_0_05": null,
+        "asked_cases_that_would_gain_gt_0_05_offline": 0,
+        "asked_cases_that_would_harm_lt_minus_0_05_offline": 0,
+        "human_outcome_note": "ASK_HUMAN falls back to K=1 for quality/cost; actual human-review outcomes were not collected."
+      },
+      "fixed_k2": {
+        "n_images": 50,
+        "ciou": 0.7526788695064333,
+        "mean_iou": 0.7767517362541243,
+        "iou_at_least_0_5": 44,
+        "mean_model_calls": 3.24,
+        "mean_simpleclick_calls": 1.24,
+        "actions": {
+          "KEEP": 0,
+          "REFINE": 50,
+          "ASK_HUMAN": 0
+        },
+        "automated_coverage": 1.0,
+        "ask_rate": 0.0,
+        "refine_mean_actual_delta_iou": 8.383026139229255e-06,
+        "refine_improvements_gt_0_05": 0,
+        "refine_harms_lt_minus_0_05": 0,
+        "refine_harm_rate_lt_minus_0_05": 0.0,
+        "asked_cases_that_would_gain_gt_0_05_offline": 0,
+        "asked_cases_that_would_harm_lt_minus_0_05_offline": 0,
+        "human_outcome_note": "ASK_HUMAN falls back to K=1 for quality/cost; actual human-review outcomes were not collected."
+      },
+      "risk_aware_selective": {
+        "n_images": 50,
+        "ciou": 0.7526035261110875,
+        "mean_iou": 0.7767433532279849,
+        "iou_at_least_0_5": 44,
+        "mean_model_calls": 2.18,
+        "mean_simpleclick_calls": 1.06,
+        "actions": {
+          "KEEP": 3,
+          "REFINE": 6,
+          "ASK_HUMAN": 41
+        },
+        "automated_coverage": 0.18,
+        "ask_rate": 0.82,
+        "refine_mean_actual_delta_iou": 0.0,
+        "refine_improvements_gt_0_05": 0,
+        "refine_harms_lt_minus_0_05": 0,
+        "refine_harm_rate_lt_minus_0_05": 0.0,
+        "asked_cases_that_would_gain_gt_0_05_offline": 0,
+        "asked_cases_that_would_harm_lt_minus_0_05_offline": 0,
+        "human_outcome_note": "ASK_HUMAN falls back to K=1 for quality/cost; actual human-review outcomes were not collected."
+      },
+      "risk_aware_minus_k1_ciou_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "cost_matched_random_k2_gate": {
+        "available": true,
+        "draws": 10000,
+        "accepted": 8273,
+        "refinement_count_matched": 6,
+        "total_model_call_tolerance": 2,
+        "target_total_model_calls": 109,
+        "mean_ciou": 0.7526144291987816,
+        "ciou_2_5_97_5_percentiles": [
+          0.752600294428786,
+          0.7526644259086376
+        ],
+        "mean_model_calls": 2.1546959990329992
+      },
+      "predicted_gain_mae_vs_cached_single_outcome": 0.014745640748967323,
+      "prediction_spearman": -0.11087342858803792
+    },
+    "exploratory300": {
+      "scope": "Previously explored data; diagnostic only, not an independent final evaluation.",
+      "k1": {
+        "n_images": 300,
+        "ciou": 0.6826654196565457,
+        "mean_iou": 0.7329745509119606,
+        "iou_at_least_0_5": 248,
+        "mean_model_calls": 1.0,
+        "mean_simpleclick_calls": 1.0,
+        "actions": {
+          "KEEP": 300,
+          "REFINE": 0,
+          "ASK_HUMAN": 0
+        },
+        "automated_coverage": 1.0,
+        "ask_rate": 0.0,
+        "refine_mean_actual_delta_iou": null,
+        "refine_improvements_gt_0_05": 0,
+        "refine_harms_lt_minus_0_05": 0,
+        "refine_harm_rate_lt_minus_0_05": null,
+        "asked_cases_that_would_gain_gt_0_05_offline": 0,
+        "asked_cases_that_would_harm_lt_minus_0_05_offline": 0,
+        "human_outcome_note": "ASK_HUMAN falls back to K=1 for quality/cost; actual human-review outcomes were not collected."
+      },
+      "fixed_k2": {
+        "n_images": 300,
+        "ciou": 0.6950139225920547,
+        "mean_iou": 0.7385406766624453,
+        "iou_at_least_0_5": 250,
+        "mean_model_calls": 3.1666666666666665,
+        "mean_simpleclick_calls": 1.1666666666666667,
+        "actions": {
+          "KEEP": 0,
+          "REFINE": 300,
+          "ASK_HUMAN": 0
+        },
+        "automated_coverage": 1.0,
+        "ask_rate": 0.0,
+        "refine_mean_actual_delta_iou": 0.005566125750484554,
+        "refine_improvements_gt_0_05": 3,
+        "refine_harms_lt_minus_0_05": 2,
+        "refine_harm_rate_lt_minus_0_05": 0.006666666666666667,
+        "asked_cases_that_would_gain_gt_0_05_offline": 0,
+        "asked_cases_that_would_harm_lt_minus_0_05_offline": 0,
+        "human_outcome_note": "ASK_HUMAN falls back to K=1 for quality/cost; actual human-review outcomes were not collected."
+      },
+      "risk_aware_selective": {
+        "n_images": 300,
+        "ciou": 0.6845564542323743,
+        "mean_iou": 0.7360178834927957,
+        "iou_at_least_0_5": 249,
+        "mean_model_calls": 1.3666666666666667,
+        "mean_simpleclick_calls": 1.0266666666666666,
+        "actions": {
+          "KEEP": 15,
+          "REFINE": 51,
+          "ASK_HUMAN": 234
+        },
+        "automated_coverage": 0.22,
+        "ask_rate": 0.78,
+        "refine_mean_actual_delta_iou": 0.01790195635785344,
+        "refine_improvements_gt_0_05": 1,
+        "refine_harms_lt_minus_0_05": 0,
+        "refine_harm_rate_lt_minus_0_05": 0.0,
+        "asked_cases_that_would_gain_gt_0_05_offline": 2,
+        "asked_cases_that_would_harm_lt_minus_0_05_offline": 2,
+        "human_outcome_note": "ASK_HUMAN falls back to K=1 for quality/cost; actual human-review outcomes were not collected."
+      },
+      "risk_aware_minus_k1_ciou_bootstrap_95": [
+        0.0,
+        0.00612743185422166
+      ],
+      "cost_matched_random_k2_gate": {
+        "available": true,
+        "draws": 10000,
+        "accepted": 10000,
+        "refinement_count_matched": 51,
+        "total_model_call_tolerance": 12,
+        "target_total_model_calls": 410,
+        "mean_ciou": 0.6847437346944135,
+        "ciou_2_5_97_5_percentiles": [
+          0.6825906552014334,
+          0.6919926500261886
+        ],
+        "mean_model_calls": 1.368355
+      },
+      "predicted_gain_mae_vs_cached_single_outcome": 0.025494832192670493,
+      "prediction_spearman": 0.04929166390624309
+    }
+  },
+  "limitations": [
+    "Only one cached K=2 outcome per image is available; it does not estimate repeated-sampling expected gain.",
+    "Only a few train images show large K=2 harm, so harmful-action probability is not learnable reliably from this sample.",
+    "The leave-one-out residual quantile is not a calibrated prediction interval or probability of harm.",
+    "ASK_HUMAN is an abstention label only; no human outcomes were collected.",
+    "The 300-image cache was previously explored and is not a final holdout.",
+    "Historical cached call counts do not measure online controller latency or human-review cost."
+  ]
+}

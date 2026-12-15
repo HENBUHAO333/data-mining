@@ -1,0 +1,66 @@
+{
+  "backbone_frozen": true,
+  "shared_cache": true,
+  "jobs": [
+    {
+      "name": "linear_huber_seed17",
+      "method": "linear_huber",
+      "seed": 17
+    },
+    {
+      "name": "linear_huber_seed29",
+      "method": "linear_huber",
+      "seed": 29
+    },
+    {
+      "name": "linear_huber_seed43",
+      "method": "linear_huber",
+      "seed": 43
+    },
+    {
+      "name": "mlp_huber_seed17",
+      "method": "mlp_huber",
+      "seed": 17
+    },
+    {
+      "name": "mlp_huber_seed29",
+      "method": "mlp_huber",
+      "seed": 29
+    },
+    {
+      "name": "mlp_huber_seed43",
+      "method": "mlp_huber",
+      "seed": 43
+    },
+    {
+      "name": "mlp_risk_seed17",
+      "method": "mlp_risk",
+      "seed": 17
+    },
+    {
+      "name": "mlp_risk_seed29",
+      "method": "mlp_risk",
+      "seed": 29
+    },
+    {
+      "name": "mlp_risk_seed43",
+      "method": "mlp_risk",
+      "seed": 43
+    },
+    {
+      "name": "mlp_pairwise_seed17",
+      "method": "mlp_pairwise",
+      "seed": 17
+    },
+    {
+      "name": "mlp_pairwise_seed29",
+      "method": "mlp_pairwise",
+      "seed": 29
+    },
+    {
+      "name": "mlp_pairwise_seed43",
+      "method": "mlp_pairwise",
+      "seed": 43
+    }
+  ]
+}

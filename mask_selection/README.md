@@ -4,6 +4,15 @@ Hanzhe Jiang · DATS-SHU-200 Data Mining · Final project
 
 This package adds a learned relative-gain selector to frozen SegAgent-Qwen and SimpleClick. The [Homework 3 repository](https://github.com/HENBUHAO333/data-mining) contains the earlier 100-image validation reproduction, its inputs list, evaluation patches and saved trajectories. The final study uses a different sample and generation procedure.
 
+## Guide to the nine-page report
+
+[Section 4 experiments and early results](exploration/README.md) include failed restarts, budget allocation, click scoring, box recovery and the first mask selectors. Run these commands from `mask_selection/` in a checkout of the `codex/mask-selection` branch with Python 3.11 and NumPy installed.
+
+    python3 exploration/check.py
+    python3 review_checks.py
+
+The first command uses only the standard library and reproduces Tables 2 and 3. The second runs the main audit below and checks the greedy comparison, reduction in severe losses and two-choice global ceiling in Sections 7.1–7.3. It recomputes the optimum in each of 10,000 paired resamples. The original HW3 materials remain on [main](https://github.com/HENBUHAO333/data-mining/tree/main).
+
 ## Verify the reported results on CPU
 
 From the directory containing this file, use Python 3.11 with NumPy (tested with 2.4.4).

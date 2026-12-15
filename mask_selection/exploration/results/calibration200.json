@@ -1,0 +1,14 @@
+{
+  "sample": {
+    "images": 200,
+    "scored_distinct_clicks": 792,
+    "self_score_at_least_80_true_iou_below_10": 57,
+    "images_with_at_least_one_high_score_low_iou": 14
+  },
+  "exclude": {
+    "images": 200,
+    "scored_distinct_clicks": 847,
+    "self_score_at_least_80_true_iou_below_10": 109,
+    "images_with_at_least_one_high_score_low_iou": 53
+  }
+}

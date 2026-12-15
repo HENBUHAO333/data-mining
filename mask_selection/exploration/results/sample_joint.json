@@ -1,0 +1,75 @@
+{
+  "scope": "First-mask only. Pairwise predictions made without annotation; GT used only for offline scoring.",
+  "n": 300,
+  "metrics": {
+    "greedy": {
+      "cIoU": 0.6826654196565457,
+      "mean_IoU": 0.7329745509119606,
+      "hits_at_50": 248
+    },
+    "self_score": {
+      "cIoU": 0.7049682116667537,
+      "mean_IoU": 0.7439853036833715,
+      "hits_at_50": 253
+    },
+    "pairwise": {
+      "cIoU": 0.7062616598091803,
+      "mean_IoU": 0.7405365770603252,
+      "hits_at_50": 252
+    }
+  },
+  "pairwise_kept_greedy": 259,
+  "self_score_kept_greedy": 197,
+  "first_click_groups": {
+    "first_click_in_target": {
+      "n": 262,
+      "greedy": {
+        "mean_IoU": 0.8289347620890408,
+        "hits_at_50": 246
+      },
+      "self_score": {
+        "mean_IoU": 0.8311249480958918,
+        "hits_at_50": 248
+      },
+      "pairwise": {
+        "mean_IoU": 0.8298129972418,
+        "hits_at_50": 248
+      }
+    },
+    "first_click_outside_target": {
+      "n": 38,
+      "greedy": {
+        "mean_IoU": 0.07135414753314535,
+        "hits_at_50": 2
+      },
+      "self_score": {
+        "mean_IoU": 0.14318038694441568,
+        "hits_at_50": 5
+      },
+      "pairwise": {
+        "mean_IoU": 0.12499915370384138,
+        "hits_at_50": 4
+      }
+    }
+  },
+  "pairwise_vs_greedy": {
+    "improved_over_one_point": 16,
+    "degraded_over_one_point": 12,
+    "gained_hit": 7,
+    "lost_hit": 3,
+    "paired_bootstrap_cIoU_diff_95pct": [
+      0.0013626744273468525,
+      0.04994395161761328
+    ]
+  },
+  "pairwise_vs_self_score": {
+    "improved_over_one_point": 10,
+    "degraded_over_one_point": 14,
+    "gained_hit": 1,
+    "lost_hit": 2,
+    "paired_bootstrap_cIoU_diff_95pct": [
+      -0.006845018611432804,
+      0.01321550423565654
+    ]
+  }
+}

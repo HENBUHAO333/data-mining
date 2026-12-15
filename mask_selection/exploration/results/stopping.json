@@ -1,0 +1,308 @@
+{
+  "scope": "Retrospective offline simulation; both sets previously inspected, not independent validation.",
+  "threshold_candidates": [
+    0,
+    20,
+    40,
+    60,
+    70,
+    80,
+    85,
+    90,
+    95,
+    100,
+    101
+  ],
+  "selected_threshold": 0,
+  "threshold_selection": "max development cIoU; ties fewer segmentation calls, then higher threshold",
+  "score_alignment_checks": {
+    "development_first_mask_and_score_raw_matches": 40,
+    "exploratory_first_mask_click_and_score_raw_matches": 300
+  },
+  "development_grid": [
+    {
+      "threshold": 0,
+      "n": 40,
+      "ciou": 0.7952972340834258,
+      "mean_iou": 0.7441523124816023,
+      "hit_count": 34,
+      "selected_first": 40,
+      "gained_hit_vs_second": 1,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 4,
+      "loss_over_005": 9,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.0
+    },
+    {
+      "threshold": 20,
+      "n": 40,
+      "ciou": 0.7798278656502091,
+      "mean_iou": 0.7398487867016952,
+      "hit_count": 33,
+      "selected_first": 38,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 3,
+      "loss_over_005": 9,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.05
+    },
+    {
+      "threshold": 40,
+      "n": 40,
+      "ciou": 0.7694476584030977,
+      "mean_iou": 0.7437987488286557,
+      "hit_count": 33,
+      "selected_first": 36,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 3,
+      "loss_over_005": 8,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.1
+    },
+    {
+      "threshold": 60,
+      "n": 40,
+      "ciou": 0.7559094174716179,
+      "mean_iou": 0.7442066096919091,
+      "hit_count": 33,
+      "selected_first": 34,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 2,
+      "loss_over_005": 7,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.15
+    },
+    {
+      "threshold": 70,
+      "n": 40,
+      "ciou": 0.7705364007333373,
+      "mean_iou": 0.7513236152650179,
+      "hit_count": 33,
+      "selected_first": 33,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 2,
+      "loss_over_005": 6,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.175
+    },
+    {
+      "threshold": 80,
+      "n": 40,
+      "ciou": 0.7705364007333373,
+      "mean_iou": 0.7513236152650179,
+      "hit_count": 33,
+      "selected_first": 33,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 2,
+      "loss_over_005": 6,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.175
+    },
+    {
+      "threshold": 85,
+      "n": 40,
+      "ciou": 0.7812275522316584,
+      "mean_iou": 0.7654497448890905,
+      "hit_count": 33,
+      "selected_first": 24,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 2,
+      "loss_over_005": 1,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.4
+    },
+    {
+      "threshold": 90,
+      "n": 40,
+      "ciou": 0.7782710516182575,
+      "mean_iou": 0.7638312278677695,
+      "hit_count": 33,
+      "selected_first": 14,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 1,
+      "loss_over_005": 0,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 1.65
+    },
+    {
+      "threshold": 95,
+      "n": 40,
+      "ciou": 0.7797826607168682,
+      "mean_iou": 0.7607520403723297,
+      "hit_count": 33,
+      "selected_first": 0,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 0,
+      "loss_over_005": 0,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 2.0
+    },
+    {
+      "threshold": 100,
+      "n": 40,
+      "ciou": 0.7797826607168682,
+      "mean_iou": 0.7607520403723297,
+      "hit_count": 33,
+      "selected_first": 0,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 0,
+      "loss_over_005": 0,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 2.0
+    },
+    {
+      "threshold": 101,
+      "n": 40,
+      "ciou": 0.7797826607168682,
+      "mean_iou": 0.7607520403723297,
+      "hit_count": 33,
+      "selected_first": 0,
+      "gained_hit_vs_second": 0,
+      "lost_hit_vs_second": 0,
+      "gain_over_005": 0,
+      "loss_over_005": 0,
+      "mean_model_calls": 2.0,
+      "mean_segmentation_calls": 2.0
+    }
+  ],
+  "splits": {
+    "development": {
+      "n": 40,
+      "missing_or_invalid_score": 0,
+      "invalid_second_action": 0,
+      "methods": {
+        "first": {
+          "n": 40,
+          "ciou": 0.7952972340834258,
+          "mean_iou": 0.7441523124816023,
+          "hit_count": 34,
+          "selected_first": 40,
+          "gained_hit_vs_second": 1,
+          "lost_hit_vs_second": 0,
+          "gain_over_005": 4,
+          "loss_over_005": 9,
+          "mean_model_calls": 1.0,
+          "mean_segmentation_calls": 1.0
+        },
+        "second": {
+          "n": 40,
+          "ciou": 0.7797826607168682,
+          "mean_iou": 0.7607520403723297,
+          "hit_count": 33,
+          "selected_first": 0,
+          "gained_hit_vs_second": 0,
+          "lost_hit_vs_second": 0,
+          "gain_over_005": 0,
+          "loss_over_005": 0,
+          "mean_model_calls": 2.0,
+          "mean_segmentation_calls": 2.0
+        },
+        "rule": {
+          "n": 40,
+          "ciou": 0.7952972340834258,
+          "mean_iou": 0.7441523124816023,
+          "hit_count": 34,
+          "selected_first": 40,
+          "gained_hit_vs_second": 1,
+          "lost_hit_vs_second": 0,
+          "gain_over_005": 4,
+          "loss_over_005": 9,
+          "mean_model_calls": 2.0,
+          "mean_segmentation_calls": 1.0
+        },
+        "oracle": {
+          "n": 40,
+          "ciou": 0.8096429043663036,
+          "mean_iou": 0.7776230685510638,
+          "hit_count": 34,
+          "selected_first": 13,
+          "gained_hit_vs_second": 1,
+          "lost_hit_vs_second": 0,
+          "gain_over_005": 4,
+          "loss_over_005": 0,
+          "mean_model_calls": null,
+          "mean_segmentation_calls": null
+        }
+      },
+      "ciou_rule_minus_second": 0.015514573366557594,
+      "ciou_rule_minus_second_bootstrap_95pct": [
+        -0.043683061919325826,
+        0.07530073019938713
+      ]
+    },
+    "exploratory_300": {
+      "n": 300,
+      "missing_or_invalid_score": 0,
+      "invalid_second_action": 0,
+      "methods": {
+        "first": {
+          "n": 300,
+          "ciou": 0.6826654196565457,
+          "mean_iou": 0.7329745509119606,
+          "hit_count": 248,
+          "selected_first": 300,
+          "gained_hit_vs_second": 10,
+          "lost_hit_vs_second": 9,
+          "gain_over_005": 49,
+          "loss_over_005": 51,
+          "mean_model_calls": 1.0,
+          "mean_segmentation_calls": 1.0
+        },
+        "second": {
+          "n": 300,
+          "ciou": 0.7016910419995231,
+          "mean_iou": 0.7356301393018372,
+          "hit_count": 247,
+          "selected_first": 0,
+          "gained_hit_vs_second": 0,
+          "lost_hit_vs_second": 0,
+          "gain_over_005": 0,
+          "loss_over_005": 0,
+          "mean_model_calls": 2.0,
+          "mean_segmentation_calls": 2.0
+        },
+        "rule": {
+          "n": 300,
+          "ciou": 0.6826654196565457,
+          "mean_iou": 0.7329745509119606,
+          "hit_count": 248,
+          "selected_first": 300,
+          "gained_hit_vs_second": 10,
+          "lost_hit_vs_second": 9,
+          "gain_over_005": 49,
+          "loss_over_005": 51,
+          "mean_model_calls": 2.0,
+          "mean_segmentation_calls": 1.0
+        },
+        "oracle": {
+          "n": 300,
+          "ciou": 0.7296688041010497,
+          "mean_iou": 0.7769013110177283,
+          "hit_count": 257,
+          "selected_first": 136,
+          "gained_hit_vs_second": 10,
+          "lost_hit_vs_second": 0,
+          "gain_over_005": 49,
+          "loss_over_005": 0,
+          "mean_model_calls": null,
+          "mean_segmentation_calls": null
+        }
+      },
+      "ciou_rule_minus_second": -0.019025622342977444,
+      "ciou_rule_minus_second_bootstrap_95pct": [
+        -0.05288693453688314,
+        0.012053602161213765
+      ]
+    }
+  }
+}

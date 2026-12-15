@@ -1,0 +1,34 @@
+{
+  "scope": "Last available mask after the continuation click budget; paired by image and expression.",
+  "n": 300,
+  "metrics": {
+    "baseline": {
+      "cIoU": 0.7248935759364666,
+      "mean_IoU": 0.7442841706555228,
+      "hits_at_50": 251,
+      "mean_executed_clicks": 7.0,
+      "mean_policy_model_calls": 7.0,
+      "mean_policy_segmentation_calls": 7.0,
+      "invalid_action_stops": 0
+    },
+    "method": {
+      "cIoU": 0.7170065486610003,
+      "mean_IoU": 0.7428088485067116,
+      "hits_at_50": 251,
+      "mean_executed_clicks": 7.0,
+      "mean_policy_model_calls": 17.93,
+      "mean_policy_segmentation_calls": 9.93,
+      "invalid_action_stops": 0
+    }
+  },
+  "paired": {
+    "improved_over_one_point": 30,
+    "degraded_over_one_point": 34,
+    "gained_hit": 4,
+    "lost_hit": 4,
+    "bootstrap_ciou_difference_95pct": [
+      -0.022518889960145127,
+      0.0059124701113931095
+    ]
+  }
+}
